@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { apiUrl } from "../services/api";
 
 function TicketDetails() {
     const { id } = useParams();
@@ -48,7 +49,7 @@ function TicketDetails() {
             setError("");
 
             const response = await fetch(
-                `http://127.0.0.1:5000/api/tickets/${id}`
+                apiUrl(`/tickets/${id}`)
             );
 
             const text = await response.text();
@@ -106,7 +107,7 @@ function TicketDetails() {
     async function loadHistory() {
         try {
             const response = await fetch(
-                `http://127.0.0.1:5000/api/tickets/${id}/updates`
+                apiUrl(`/tickets/${id}/updates`)
             );
 
             const text = await response.text();
@@ -153,7 +154,7 @@ function TicketDetails() {
     async function loadStaff() {
         try {
             const response = await fetch(
-                "http://127.0.0.1:5000/api/staff"
+                apiUrl("/staff")
             );
 
             const text = await response.text();
@@ -215,7 +216,7 @@ function TicketDetails() {
                 JSON.parse(storedUser);
 
             const response = await fetch(
-                `http://127.0.0.1:5000/api/tickets/${id}`,
+                apiUrl(`/tickets/${id}`),
                 {
                     method: "PUT",
 

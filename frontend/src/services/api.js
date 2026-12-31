@@ -2,8 +2,12 @@ import axios from "axios";
 
 const apiHost = import.meta.env.VITE_API_HOST;
 const apiBaseURL = apiHost
-    ? `https://${apiHost}/api`
+    ? `https://${apiHost}.onrender.com/api`
     : "http://127.0.0.1:5000/api";
+
+export function apiUrl(path) {
+    return `${apiBaseURL}${path}`;
+}
 
 const API = axios.create({
     baseURL: apiBaseURL

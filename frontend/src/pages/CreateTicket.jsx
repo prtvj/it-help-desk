@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { apiUrl } from "../services/api";
 
 
 function CreateTicket() {
@@ -75,7 +76,7 @@ function CreateTicket() {
 
 
             const response = await fetch(
-                "http://127.0.0.1:5000/api/tickets",
+                apiUrl("/tickets"),
                 {
                     method: "POST",
 

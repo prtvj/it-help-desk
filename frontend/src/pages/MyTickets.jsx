@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { apiUrl } from "../services/api";
 
 function MyTickets() {
     const navigate = useNavigate();
@@ -33,7 +34,7 @@ function MyTickets() {
             setError("");
 
             const response = await fetch(
-                `http://127.0.0.1:5000/api/tickets?user_id=${userId}`
+                apiUrl(`/tickets?user_id=${userId}`)
             );
 
             const data = await response.json();
