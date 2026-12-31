@@ -217,3 +217,26 @@ Search and filtering
 Pagination
 Technician dashboard
 Cloud deployment
+
+## Deploying a public demo on Render
+
+The repository includes a `render.yaml` Blueprint for deploying the React
+frontend, Flask API, and PostgreSQL database together.
+
+1. Push this repository and the deployment changes to GitHub.
+2. Sign in to [Render](https://render.com), choose **New +** → **Blueprint**,
+   and connect this repository.
+3. Review the resources and their plans, then apply the Blueprint. Render will
+   build and deploy the services; use the frontend service's `onrender.com`
+   URL as the link to share.
+
+This Blueprint selects Render's free plans. Free web services can take about a
+minute to wake after 15 minutes idle, and free PostgreSQL databases expire 30
+days after creation. Check Render's current [free-instance limitations](https://render.com/docs/free)
+before deploying; upgrading or replacing the database may be needed for a
+long-lived demo.
+
+**Demo data only:** the current API does not enforce authentication or
+authorization on ticket operations. Do not enter real names, passwords, or
+support requests; anyone who can reach the API may be able to read or change
+ticket data.
